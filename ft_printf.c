@@ -6,22 +6,13 @@
 /*   By: estarria <estarria@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/21 15:46:15 by estarria          #+#    #+#             */
-/*   Updated: 2025/12/03 15:16:25 by estarria         ###   ########.fr       */
+/*   Updated: 2025/12/04 12:25:25 by estarria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-// • %c Prints a single character.
-// • %s Prints a string (as defined by the common C convention).
-// • %p The void * pointer argument has to be printed in hexadecimal format.
-// • %d Prints a decimal (base 10) number.
-// • %i Prints an integer in base 10.
-// • %u Prints an unsigned decimal (base 10) number.
-// • %x Prints a number in hexadecimal (base 16) lowercase format.
-// • %X Prints a number in hexadecimal (base 16) uppercase format.
-// • %% Prints a percent sign.
-static unsigned int ft_print_variable(char c, va_list ap)
+static unsigned int	ft_print_variable(char c, va_list ap)
 {
 	if (c == 'c')
 		return (ft_putcharl(va_arg(ap, int)));
@@ -44,7 +35,7 @@ static unsigned int ft_print_variable(char c, va_list ap)
 	return (-1);
 }
 
-int ft_printf(const char *s, ...)
+int	ft_printf(const char *s, ...)
 {
 	va_list	ap;
 	int		i;
