@@ -9,7 +9,7 @@ LIBFTNAME = libft.a
 
 TMP_DIR := tmp
 
-SRC := ft_printf.c ft_utils.c
+SRC := ft_printf.c ft_utils.c ft_nbrutils.c
 OBJECTS := $(patsubst %.c,$(TMP_DIR)/%.o,$(SRC))
 
 .PHONY: all clean fclean clean re test run memtest run-memtest valgrid makelibft
@@ -24,7 +24,7 @@ $(TMP_DIR)/%.o: %.c | $(TMP_DIR)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
 makelibft:
-	@make -C $(LIBFTDIR)
+	@make $(LIBFTDIR)
 
 AR := ar
 ARFLAGS := rcs
@@ -49,7 +49,7 @@ re: fclean all
 #			run-memtest: Run the memtest binary
 TEST_DIR := tests
 TEST_BIN := $(TMP_DIR)/test
-TEST_SRC := $(shell find $(TEST_DIR) -type f -name '*.c')
+TEST_SRC := $(TEST_DIR)/main.c
 TEST_OBJ := $(patsubst %.c,$(TMP_DIR)/%.o,$(TEST_SRC))
 
 test: $(NAME) $(TEST_OBJ) | $(TMP_DIR)
