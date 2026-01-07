@@ -23,6 +23,17 @@ Before any attempt can be made to access a variable argument list, `va_start` mu
 Under the hood, the stdarg macros work by manipulating the stack pointer since arguments are typically pushed onto the stack in a specific order. `va_start` macro initializes the `va_list` variable. It sets the `va_list` to point to the memory location immediately following the last fixed argument of the function. 
 So we know that an `int` specified in the string as `%d` is 4 bybtes, it will access that stack space, and then the stack pointer will move 4 bytes to the next possition. (`man 3 stdarg`)
 
+#### About the implemented algorithm
+
+The actual libc function is far more complex that this implementation, as mentioned before, here we do not implement a buffer, we do not implement all the variable especifications neither the conversion flags and we do not do memory handling.
+
+In our case, we just go over the string, when a `%` is found, we call a second function [(`ft_print_variable()`)](./ft_printf.c) that will check the format especifier that goes after the percentage sign. Based on the format, the according function is called.
+
+The tedious logic of the project resides in receiving the variable information and manually formatting it to stdout, while also returning the number of characters that where printed in stdout. Funny enough, in the standard library printf, this logic is pretty much handled by other standard library functions like `strtoul` that convert a string to an unsigned long integer.
+
+The number to stdout logic can be found in the [ft_nbrutils.c](./ft_nbrutils.c). (Hexadecimal, int, unsigned...)
+And the rest in [ft_utils.c](./ft_utils.c). (string, ptr, char...)
+
 ## Instructions
 
 ```bash
