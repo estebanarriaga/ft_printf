@@ -12,7 +12,7 @@ TMP_DIR := tmp
 SRC := ft_printf.c ft_utils.c ft_nbrutils.c
 OBJECTS := $(patsubst %.c,$(TMP_DIR)/%.o,$(SRC))
 
-.PHONY: all clean fclean clean re test run memtest run-memtest valgrid makelibft
+.PHONY: all clean fclean clean re test run memtest run-memtest valgrid
 
 all: $(NAME)
 
@@ -24,13 +24,13 @@ $(TMP_DIR)/%.o: %.c | $(TMP_DIR)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
 makelibft:
-	@make $(LIBFTDIR)
+	@make -C $(LIBFTDIR) --no-print-directory
 
 AR := ar
 ARFLAGS := rcs
 
 $(NAME): makelibft $(OBJECTS)
-	cp $(LIBFTDIR)/libft.a $(NAME)
+	@cp $(LIBFTDIR)/libft.a $(NAME)
 	$(AR) rcs $(NAME) $(OBJECTS)
 
 clean:

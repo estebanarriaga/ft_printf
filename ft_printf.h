@@ -6,7 +6,7 @@
 /*   By: estarria <estarria@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/21 15:46:18 by estarria          #+#    #+#             */
-/*   Updated: 2025/12/11 13:39:50 by estarria         ###   ########.fr       */
+/*   Updated: 2026/01/07 13:15:33 by estarria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,15 +31,24 @@
  * writes output to stdout, the standard output stream;
  * 
  * The following conversions are allowed for the ft_printf():
- * - %c Prints a single character.
- * - %s Prints a string (as defined by the common C convention).
- * - %p The void * pointer argument has to be printed in hexadecimal format.
- * - %d Prints a decimal (base 10) number.
- * - %i Prints an integer in base 10.
- * - %u Prints an unsigned decimal (base 10) number.
- * - %x Prints a number in hexadecimal (base 16) lowercase format.
- * - %X Prints a number in hexadecimal (base 16) uppercase format.
- * - %% Prints a percent sign.
+ * 
+ * - `%c` Prints a single character.
+ * 
+ * - `%s` Prints a string (as defined by the common C convention).
+ * 
+ * - `%p` The void * pointer argument has to be printed in hexadecimal format.
+ * 
+ * - `%d` Prints a decimal (base 10) number.
+ * 
+ * - `%i` Prints an integer in base 10.
+ * 
+ * - `%u` Prints an unsigned decimal (base 10) number.
+ * 
+ * - `%x` Prints a number in hexadecimal (base 16) lowercase format.
+ * 
+ * - `%X` Prints a number in hexadecimal (base 16) uppercase format.
+ * 
+ * - `%%` Prints a percent sign.
  * 
  * @returns Upon successful return, these functions return the
  * number of characters printed (excluding the null byte used to end
