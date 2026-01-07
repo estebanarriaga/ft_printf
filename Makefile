@@ -34,10 +34,12 @@ $(NAME): makelibft $(OBJECTS)
 	$(AR) rcs $(NAME) $(OBJECTS)
 
 clean:
+	@make -C $(LIBFTDIR) clean
 	@rm -rf $(OBJECTS)
 
 fclean: clean
-	@rm -rf $(NAME) $(TEST_BIN) $(TMP_DIR)
+	@make -C $(LIBFTDIR) fclean
+	@rm -rf $(NAME)
 
 re: fclean all
 
@@ -73,4 +75,5 @@ memtest: $(NAME) $(TEST_OBJ) | $(TMP_DIR)
 run-memtest: memtest
 	$(MEM_TEST_BIN)
 
-
+test-fclean:
+	@rm -rf $(TEST_BIN) $(TMP_DIR)
